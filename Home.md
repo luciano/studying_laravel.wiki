@@ -20,7 +20,7 @@ php artisan tinker -> run tinker to interact with database
 **Eloquent ORM**: makes querying and working with DB
 
 
-### CREATE A NEW PROJECT
+### Create a new Project
 
 composer create-project laravel/laravel name_project
 
