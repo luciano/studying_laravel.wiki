@@ -259,6 +259,65 @@ Edit button in the Post Page. It's needed to spoofy the POST request `{{Form::hi
 
 Delete make a post request and then the spoofy
 
+### User Authentication
+
+To create user authentication we just need to run an artisan command:
+
+```bash
+php artisan make:auth
+```
+
+It will enable the user module and the all the controllers, log system. But it will create a layout in `app.blade.php`, so if there is a file with this name, we need to rename or adjust the new file created with the command above. The log in and registration page are created automatically. Fix the navbar created as we wish.
+
+Creating a `migration` to add an column to a table already existed. First create an migration, and the use the command migrate.
+
+```sh
+php artisan make:migration add_user_id_to_post
+```
+
+In the file create by the command edit the following functions to edit the DB:
+
+```php
+class AddUserIdToPost extends Migration
+{
+    /**
+     * Run the migrations and it will be add to the table
+     *
+     * @return void
+     */
+    public function up()
+    {
+        Schema::table('posts', function($table) {
+            $table->integer('user_id');
+        });
+    }
+
+    /**
+     * Reverse the migrations. Use rollback will delete the id
+     *
+     * @return void
+     */
+    public function down()
+    {
+        Schema::table('posts', function($table) {
+            $table->dropColunm('user_id');
+        });
+    }
+}
+```
+
+To run the migration created, use:
+
+```sh
+php artisan migrate
+```
+
+Change the function `store` post to reflect the new situation of the posts table. To save the current user id use the `auth()` as follows:
+
+```sh
+$post->user_id = auth()->user()->id;
+```
+
 
 [//]: # (a comment)
 
