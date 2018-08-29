@@ -1,13 +1,13 @@
-# Not Edited Yet
-Getting Started
+### Getting Started
 
-Download Composer
-To make composer global on Linux: mv composer.phar /usr/local/bin/composer
+- Download [Composer]
+- Install Composer: `composer create-project laravel/lavavel myapp`
+- To make composer global on Linux: `mv composer.phar /usr/local/bin/composer`
+- Add V-host and host files
 
-Install Composer: composer create-project laravel/lavavel myapp
-Add V-host and host files
+**Some Artist commands**
 
-Artist commands:
+```sh
 php artisan list -> show all available commands
 php artisan help migrate ->  help in some command
 php artisan make:controller TodosController -> make different things, create TodosController
@@ -15,57 +15,63 @@ php artisan make:model Todo -m -> -m is for migration of the model
 php artisan make:migration add_todos_to_db -table=todos ->  make migration with name
 php artisan migrate -> run migration file
 php artisan tinker -> run tinker to interact with database
+```
 
-Eloquent ORM: makes querying and working with DB
-CREATE A NEW PROJECT
+**Eloquent ORM**: makes querying and working with DB
+
+
+### CREATE A NEW PROJECT
 
 composer create-project laravel/laravel name_project
 
-Configure Machine
+**Configure Machine**
 
 Configure apache to see the folder public of the project
 
 Create file: 
-cp /etc/apache2/sites-available/000-default.conf /etc/apache2/sites-available/lsapp.dev.conf
+`cp /etc/apache2/sites-available/000-default.conf /etc/apache2/sites-available/lsapp.dev.conf`
 
-On linux the follow code is need in the .conf file:
+On linux the follow code is need in the `.conf` file:
 
+```sh
 <Directory /var/www/html/lsapp/public >
 	AllowOverride All
 </Directory>
+```
 
-
-Configure the rotes and names
+**Configure the rotes and names**
 
 Run in terminal: 
+```sh
 a2ensite lsapp.dev.conf
 a2dissite 000-default.conf
 systemctl reload apache2
+```
 
 Tutorial to configure apache and note: .dev doesn’t work on Chrome
 https://digitalocean.com/community/tutorials/how-to-set-up-apache-virtual-hosts-on-debian-8
 
-Pages Controller
+### Pages Controller
 
 To routing the pages it’s better to use a controller over the direct path of the php file
 To create a controller use the following command:
 
-php artisan make:controller name_controller
+`php artisan make:controller name_controller`
 
-The controller will be created at app/Http/Controllers
+The controller will be created at `app/Http/Controllers`
 
-Create methods inside the controller and the load the .blade.php files
+Create methods inside the controller and the load the `.blade.php` files
 
-The router call an function from the controller and the controller load a blade.php file from the views 
+The router call an function from the controller and the controller load a `.blade.php` file from the views 
 
 
-Templates and Compiling assert
-
+### Templates and Compiling assert
 
 Create a variable for the template
 
 Use the language mark of laravel
 
+```blade
 @yeild(‘name_identify’)
 
 @extends(‘name_folder.name_file’) 
@@ -78,97 +84,95 @@ Use the language mark of laravel
 
 @foreach (array as item)
 @endforeach
+```
 
 
 
+**Assert**
 
-Assert
 Laravel includes bootstrap by default
 The files in public is auto generated
 
 To input the public css in the project view use:
-<link rel="stylesheet" href="{{asset('css/app.css')}}" />
+`<link rel="stylesheet" href="{{asset('css/app.css')}}" />`
 
-That app.css is auto generate with npm
+That `app.css` is auto generate with `npm`
 
-To add an custom css file and generate the app.css public
+To add an custom css file and generate the `app.css` public
 
-Install npm (https://linuxhint.com/install_npm_debian/ )
+[Install npm](https://linuxhint.com/install_npm_debian/)
 
-Install dependences: npm install 
+Install dependences: `npm install`
 
-Para criar arquivos na pasta -> sass
-Begin the file’s name with  _name.scss
-
-E importar esse arquivo no app.scss
+To create files into the folder -> `sass`
+Begin the file’s name with  `_name.scss`
+And import this file in `app.scss`
 
 Run this command to reload the public asset files
-npm run dev
+`npm run dev`
 
-Or npm run dev  to watch the files all the time looking for changes
-
+Or `npm run dev`  to watch the files all the time looking for changes
 
 Create the Database, without creating tables in it
 
 On the terminal it’ll be created by migration
 
-php artisan make:controller PostsController (not needed because will be created after the Model automatically to handle the DB requests)
+```sh
+# (not needed because will be created after the Model automatically to handle the DB requests)
+php artisan make:controller PostsController
+```
 
 Create Model and the -m is to create a table from that model
 
-php artisan make:model Post -m
+`php artisan make:model Post -m`
 
-Go to .env and configure the database settings
+Go to `.env` and configure the database settings
 
-To avoid an error with the string field during the migration, do the following in the file ‘app/Providers/AppServiceProvider.php’:
+To avoid an error with the string field during the migration, do the following in the file `app/Providers/AppServiceProvider.php`:
 
-Schema::defaultStringLength(191);
+`Schema::defaultStringLength(191);`
 
-To make the migration (create the tables into the DB), maybe will be need to give permission to the log file ‘storage/logs/laravel.log‘
+To make the migration (create the tables into the DB), maybe will be need to give permission to the log file `storage/logs/laravel.log`
 
-php artisan migrate
+`php artisan migrate`
 
+**Tinker** is use to insert and modify data into the DB
 
-Tinker is use to insert and modify data into the DB
-
-php artisan tinker
+`php artisan tinker`
 
 It’ll be open a shell, in the shell we can interact with the DB
 
 Open the model by:
 
-App\Post (name model)
+`App\Post (name model)`
 
-App\Post::count()
+`App\Post::count()`
 
 Create an instance for the model
 
-$post = new App\Post()
+`$post = new App\Post()`
 
 Inserting data into the DB through the tinker:
 
+```sh
 $post->title = 'Post One'=> "Post One"
 >>> $post->body = 'this is the post body'=> "this is the post body"
 >>> $post->save()
 => true
+```
 
 Use save to send to the DB the data created
 
-
 Creating functions for the Model Posts in the Controller, creating the controller automatically from the Model 
 
-php artisan make:controller PostsController --resource
+`php artisan make:controller PostsController --resource`
 
 List all the routes of the app
 
- php artisan route:list
+`php artisan route:list`
 
 Create all routes for the routes we need for the functions in the controller
-Route::resource(‘posts’, ‘PostsController’)
-
-***
-***
-
+`Route::resource(‘posts’, ‘PostsController’)`
 
 ### Fetching Data with Eloquent
 
