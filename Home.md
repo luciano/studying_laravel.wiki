@@ -264,3 +264,4 @@ Delete make a post request and then the spoofy
 
    [laravel collective]: <https://laravelcollective.com/>
    [Laravel Ckeditor]: <https://github.com/UniSharp/laravel-ckeditor>
+   [Composer]: <https://getcomposer.org/download/>
