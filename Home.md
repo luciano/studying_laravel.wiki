@@ -64,3 +64,22 @@ In the template:
 // using the variable with the all data fetch from the DB
 {{$posts->links()}} 
 ```
+
+### Forms and Saving Data
+
+In order to create a post go to the url `lsapp.dev/posts/create` then the function `create` from file `PostsController.php` will be called. To create the form will be used [Laravel Collective] but can be use regular HTML. Open [Laravel Collective] and install with `composer` to use the syntax available. Those forms there are CSRF protection, to make sure the form was submitted from the application.
+
+```sh
+composer require "laravelcollective/html":"^5.4.0"
+```
+
+In the project, add the providers and aliases in the `config/app.php` file.
+
+To add to the textarea na Editor, will be use the library [Laravel Ckeditor] and as before, install it with `composer` and add the service provider to the `app.php` file. In the HTML use the id `article-ckeditor` in the textarea to use the Editor. To **parse** the HTML in the file that shows the post use `{!! text !!}}` instead of ``{{ text }}}``.
+
+
+
+[//]: # (a comment)
+
+   [laravel collective]: <https://laravelcollective.com/>
+   [Laravel Ckeditor]: <https://github.com/UniSharp/laravel-ckeditor>
