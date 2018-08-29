@@ -77,6 +77,11 @@ In the project, add the providers and aliases in the `config/app.php` file.
 
 To add to the textarea na Editor, will be use the library [Laravel Ckeditor] and as before, install it with `composer` and add the service provider to the `app.php` file. In the HTML use the id `article-ckeditor` in the textarea to use the Editor. To **parse** the HTML in the file that shows the post use `{!! text !!}}` instead of ``{{ text }}}``.
 
+### Edit and Delete Data
+
+Edit button in the Post Page. It's needed to spoofy the POST request `{{Form::hidden('_method', 'PUT')}}` to make the request appropriate.
+
+Delete make a post request and then the spoofy
 
 
 [//]: # (a comment)
