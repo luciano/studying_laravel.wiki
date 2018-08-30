@@ -400,9 +400,12 @@ if (auth()->user()->id !== $post->user_id) {
 }
 ```
 
-Font:
 
-[Course Laravel from Scratch]
+***
+
+### Reference
+
+1. [Course Laravel from Scratch]
 
 [//]: # (a comment)
 
