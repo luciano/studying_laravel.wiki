@@ -400,8 +400,13 @@ if (auth()->user()->id !== $post->user_id) {
 }
 ```
 
+Font:
+
+[Course Laravel from Scratch]
+
 [//]: # (a comment)
 
    [laravel collective]: <https://laravelcollective.com/>
    [Laravel Ckeditor]: <https://github.com/UniSharp/laravel-ckeditor>
    [Composer]: <https://getcomposer.org/download/>
+   [Course Laravel from Scratch]: <https://www.youtube.com/watch?v=EU7PRmCpx-0&list=PLillGF-RfqbYhQsN5WMXy6VsDMKGadrJ->
