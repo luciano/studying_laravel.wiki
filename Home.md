@@ -318,6 +318,49 @@ Change the function `store` post to reflect the new situation of the posts table
 $post->user_id = auth()->user()->id;
 ```
 
+### Model Relatioships
+
+Go to the Models to create a relationship, to do that, all that is needed is to create a function in the Models related as follows:
+
+In the `Post.php` file:
+```php
+public function user() {
+    // a sigle post belongs to an user
+    return $this->belongsTo('App\User');
+}
+```
+
+In the `User.php` file:
+```php
+public function posts(){
+    // a user has many posts
+    return $this->hasMany('App\Post');
+}
+```
+
+Simple like that, there is a relationship between the two Models.
+
+To access the `id` of the current user use the call:
+
+```php
+$user_id = auth()->user()->id;
+```
+
+Because of the relationship created, to access the posts by an user just do:
+
+```php
+$user = User::find($user_id);
+return view('dashboard')->with('posts', $user->posts);
+// to ordenete the content
+// return view('dashboard')->with('posts', $user->posts()->orderBy('created_at', 'desc')->get());
+```
+
+To access an user through the post is just do:
+
+```blade
+<small>Written on {{$post->created_at}} by {{$post->user->name}}</small>
+```
+
 
 [//]: # (a comment)
 
