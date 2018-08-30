@@ -361,6 +361,44 @@ To access an user through the post is just do:
 <small>Written on {{$post->created_at}} by {{$post->user->name}}</small>
 ```
 
+### Access Control
+
+The constructor call the middleware to check if the user is logged, so to block things for unlogged users, just create a constructor as follows:
+
+```php
+public function __construct()
+{
+    // create exceptions to the user see even unauthenticated
+    $this->middleware('auth', ['except' => ['index', 'show']]);
+}
+```
+
+To hide things if unlogged use the directives:
+
+```blade
+{
+{{-- @guest is also available --}}
+@auth
+    {{-- Auth::id() == Auth::user()->id --}}
+    @if(Auth::id() == $post->user_id)
+        <a href="/posts/{{$post->id}}/edit" class="btn btn-default">Edit</a>
+
+        {!! Form::open(['action' => ['PostsController@destroy', $post->id], 'method' => 'POST', 'class' => 'pull-right']) !!}
+            {{Form::hidden('_method', 'DELETE')}}
+            {{Form::submit('Delete', ['class' => 'btn btn-danger'])}}
+        {!! Form::close() !!}
+    @endif
+@endauth
+```
+
+To check if the post belongs to the current user, can be done:
+
+```php
+// check for correct user
+if (auth()->user()->id !== $post->user_id) {
+    return redirect('/posts')->with('error', 'Unauthorized Page');
+}
+```
 
 [//]: # (a comment)
 
