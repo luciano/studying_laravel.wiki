@@ -120,8 +120,61 @@ public function __construct()
 
 #### Logging as Admin
 
-The default login page is for users. Create controller for the logins, to separete `admin` logging in and `user`
+The default login page is for users. Create a controller for the logins, to separate `admin` logging in and `user`
 
+Create an admin login controller with `artisan`: 
+
+```bash
+php artisan make:controller Auth/AdminLoginController
+```
+
+Use the middleware to make the admin's login
+
+```php
+class AdminLoginController extends Controller
+{
+
+    public function __construct() 
+    {
+        $this->middleware('guest:admin');
+    }
+
+    public function showLoginForm() 
+    {
+        return view('auth.admin-login'); 
+    }
+
+    public function login(Request $request) 
+    {
+        // validate the form data
+        $this->validate($request, [
+            'email' => 'required|email',
+            'password' => 'required|min:6'
+        ]);
+
+        // attempt to log user in
+        if(Auth::guard('admin')->attempt(['email' => $request->email, 'password' => $request->password], $request->remember))
+        {
+            // if successful, then redirect to their intened location
+            return redirect()->intended(route('admin.dashboard')); // can use when redirect... track the user back where they were when then login pops up
+        }
+
+        // if unsuccessful, ten redirect back to the login with the form data
+        return redirect()->back()->withInput($request->only('email', 'remember')); // send back to login page
+    }
+}
+```
+
+Create the routes for the admin:
+
+```php
+// group the same urls beginnings
+Route::prefix('admin')->group(function() {
+    Route::get('/login','Auth\AdminLoginController@showLoginForm')->name('admin.login');
+    Route::post('/login','Auth\AdminLoginController@login')->name('admin.login.submit');
+    Route::get('/', 'AdminController@index')->name('admin.dashboard');
+});
+```
 
 Creating an admin user with `Tinker`:
 
@@ -139,4 +192,56 @@ Creating an admin user with `Tinker`:
 >>> $admin->save()
 => true
 >>> 
+```
+
+
+#### Middleware
+
+Control the redirect to the properly place when `admin` or `user`
+
+Go to `app/Exceptions/Handler.php` and override the `unauthenticated` function as following:
+
+```php
+protected function unauthenticated($request, AuthenticationException $exception)
+{
+    if ($request->expectsJson()) {
+        return response()->json(['message' => $exception->getMessage()], 401);
+    }
+
+    // send for the right login page according to the guard instead of sending for the user login
+    $guard = array_get($exception->guards(), 0);
+
+    switch ($guard) 
+    {
+        case 'admin':
+            $login = 'admin.login';
+            break;
+        default:
+            $login = 'login';
+    }
+
+    return redirect()->guest(route($login));
+}
+```
+
+In the `handle` of the `RedirectIfAuthenticated.php` file:
+
+```php
+public function handle($request, Closure $next, $guard = null)
+{
+    switch ($guard) 
+    {
+        case 'admin':
+            if (Auth::guard($guard)->check()) {
+                return redirect()->route('admin.dashboard');
+            }
+            break;
+        default:
+        if (Auth::guard($guard)->check()) {
+            return redirect('/home');
+        }         
+    }
+
+    return $next($request);
+}
 ```
