@@ -48,6 +48,8 @@ a2dissite 000-default.conf
 systemctl reload apache2
 ```
 
+Edit the file `/etc/hosts` to insert the domain created to load the developing site.
+
 [Tutorial Apache Virtual Hosts] to configure apache and note: .dev doesn’t work on Chrome
 
 ***
