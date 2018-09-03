@@ -197,7 +197,7 @@ Creating an admin user with `Tinker`:
 
 #### Middleware
 
-Control the redirect to the properly place when `admin` or `user`
+Control the redirect to the proper place when `admin` or `user`, if try to access `/admin` without login, go to the `Admin Login`, if tries to access the `/home` go to the user login. In order to do that redirect make the following changes:
 
 Go to `app/Exceptions/Handler.php` and override the `unauthenticated` function as following:
 
@@ -224,7 +224,7 @@ protected function unauthenticated($request, AuthenticationException $exception)
 }
 ```
 
-In the `handle` of the `RedirectIfAuthenticated.php` file:
+If the user or admin is logged and tries to access the login page again, redirects for the right place, whether `user` or `admin` go to the right 'home' page of each type of user. In the `handle` of the `RedirectIfAuthenticated.php` file make that filter of which `guard` is accessing:
 
 ```php
 public function handle($request, Closure $next, $guard = null)
