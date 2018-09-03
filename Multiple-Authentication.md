@@ -118,5 +118,25 @@ public function __construct()
 }
 ```
 
+#### Logging as Admin
+
+The default login page is for users. Create controller for the logins, to separete `admin` logging in and `user`
 
 
+Creating an admin user with `Tinker`:
+
+```bash
+>>> $admin = new App\Admin
+=> App\Admin {#2863}
+>>> $admin->name = 'Admin Sytem'
+=> "Admin Sytem"
+>>> $admin->email = 'admin@admin.com'
+=> "admin@admin.com"
+>>> $admin->password = Hash::make('123456')
+=> "$2y$10$heljZP1NDCzbJo5JADH4qenX.fJo1CloR2wuk6HH4T.wvIUEJcCta"
+>>> $admin->job_title = 'Owner'
+=> "Owner"
+>>> $admin->save()
+=> true
+>>> 
+```
