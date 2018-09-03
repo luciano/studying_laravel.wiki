@@ -98,7 +98,25 @@ Go to `Admin.php` model, and point it to work with the right guard doing it:
 protected $guard = 'admin';
 ```
 
+#### Configure routes for users and admins only
 
+Allows any user access the content:
+
+```php
+public function __construct()
+{
+    $this->middleware('auth');
+}
+```
+
+To restrict it, use the guard with a colon:
+
+```php
+public function __construct()
+{
+    $this->middleware('auth:admin');
+}
+```
 
 
 
