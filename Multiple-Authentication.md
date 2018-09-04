@@ -245,3 +245,19 @@ public function handle($request, Closure $next, $guard = null)
     return $next($request);
 }
 ```
+
+
+#### Using component module
+
+Use the directive:
+
+```blade
+@component('components.who')    
+@endcomponent
+```
+
+It needs to be inside the `view` folder of the project
+
+
+In the file `who.blade.php` inside the `components` folder, check the current user.
+
