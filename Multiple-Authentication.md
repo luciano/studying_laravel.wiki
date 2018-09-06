@@ -261,3 +261,52 @@ It needs to be inside the `view` folder of the project
 
 In the file `who.blade.php` inside the `components` folder, check the current user.
 
+
+#### Forgot my Password
+
+Initially, there is the forgot password for normal users, so it's needed to create for the other types of user, in this case, the `admin` user.
+
+The steps of forgot password is:
+
+0. Click the "Forgot Your Password" link
+1. User Fills our request form
+2. User gets email with reset link
+3. User reconfirms email, choose new password
+4. Submitted form resets passwod in DB and user is logged in
+
+
+In the code:
+
+1. Step 1:
+```
+   [GET] password/reset
+   ForgotPasswordController
+   @showLinkRequestForm
+
+   email.blade.php
+```
+
+2. Step 2:
+```
+   [POST] password/email
+   ForgotPasswordController
+   @sendResetLinkEmail
+
+   ResetPasswordNotification
+```
+
+3. Step 3:
+```
+   [GET] password/reset/{token}
+   ResetPasswordController
+   @showResetForm
+
+   reset.blade.php
+```
+
+4. Step 4:
+```
+   [POST] password/reset
+   ResetPasswordController
+   @reset
+```
