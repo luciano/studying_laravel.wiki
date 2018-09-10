@@ -1,4 +1,5 @@
 ## Building administrator login
+> Sample of app created in the [Multiple Authentication in Laravel ]
 
 Create the project with `composer`:
 
@@ -393,3 +394,6 @@ Import the notification to use it.
 3. Step 3: override the method from laravel. Adjust the view to go to the right view;
 
 4. Step 4: receves the request and process it. Only need to have the `guard()`, `broker()` and `redirectTo`. **Configure the email server** in the .env file. **mailtrap.io** DOESN'T WORK IN PRODUCTION. Need a real email service.
+
+
+   [Multiple Authentication in Laravel]: <https://www.youtube.com/watch?v=iKRLrJXNN4M&list=PLwAKR305CRO9S6KVHMJYqZpjPzGPWuQ7Q>
