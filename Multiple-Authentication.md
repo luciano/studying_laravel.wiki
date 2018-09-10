@@ -363,12 +363,33 @@ Route::get('/password/reset/{token}', 'Auth\AdminResetPasswordController@showRes
 
 ##### Password Reset Views
 
-Go to `views` and costumize the views inside `password` folder. Duplicate the files already there to be admin. Only change is the `route` to match the routhe with `admin` prefix.
+Go to `views` and costumize the views inside `password` folder. Duplicate the files already there to be admin. Only change is the `route` to match the routhe with `admin` prefix. Fix the link when click in `Forgot Password`
 
 ##### Putting all together
 
+1. Step 1: `showLinkRequestForm` override this method inheritance from PasswordResetEmails. Go to `laravel > framework > src > Illuminate > Foundation > Auth > SendsPasswordResetEmail.php`. Copy the method and change the view that it render.
 
+2. Step 2: `sendResetLinkEmail` do the same thing at (1). Modify inside the model to costumize the function `sebdOasswirdResetNotification` it's responsable of send the email, and it's in the `Model`. Create another notification specify for admins. To override the original that is for users.
 
+```php
+public function sendPasswordResetNotification($token)
+{
+    $this->notify(new AdminResetPasswordNotification($token));
+}
+```
 
+Use the terminal to create the `AdminResetPasswordNotification` with:
 
+```
+php artisan make:notification AdminResetPasswordNotification
+```
 
+There will be a new folder `Notification` and inside it the is the real message to send the email. In the file:
+   - Create token
+   - Create URL
+
+Import the notification to use it.
+
+3. Step 3: override the method from laravel. Adjust the view to go to the right view;
+
+4. Step 4: receves the request and process it. Only need to have the `guard()`, `broker()` and `redirectTo`. **Configure the email server** in the .env file. **mailtrap.io** DOESN'T WORK IN PRODUCTION. Need a real email service.
