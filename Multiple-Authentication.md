@@ -100,6 +100,12 @@ protected $guard = 'admin';
 
 #### Configure routes for users and admins only
 
+Create Controller for the Admin:
+
+```bash
+php artisan make:controller AdminController
+```
+
 Allows any user access the content:
 
 ```php
@@ -275,9 +281,9 @@ The steps of forgot password is:
 4. Submitted form resets passwod in DB and user is logged in
 
 
-In the code:
+In the code: (need to costumize the urls to the prefix `admin`)
 
-1. Step 1:
+1. Step 1: Show the request form using the view 
 ```
    [GET] password/reset
    ForgotPasswordController
@@ -286,7 +292,7 @@ In the code:
    email.blade.php
 ```
 
-2. Step 2:
+2. Step 2: submitted form, send a post with the data and send email
 ```
    [POST] password/email
    ForgotPasswordController
@@ -295,7 +301,7 @@ In the code:
    ResetPasswordNotification
 ```
 
-3. Step 3:
+3. Step 3: the email send a link with a token (generated at step 2), set new password here
 ```
    [GET] password/reset/{token}
    ResetPasswordController
@@ -304,9 +310,57 @@ In the code:
    reset.blade.php
 ```
 
-4. Step 4:
+4. Step 4: does everything, to reset the password and log in the user and redirect
 ```
    [POST] password/reset
    ResetPasswordController
    @reset
 ```
+
+##### Controllers Setup 
+
+Making the two controllers needed for the Admin. Duplicate the controllers already existed of the user. **Rename the classes to match the file name**
+
+If generates any error with the duplicates, run `composer dump-autoload` to refresh everything.
+
+Import `Password` and for the Reset import `Password`, `Auth` and `Illuminate\Http\Request`
+
+Correct the `redirectTo` to the right home page and use the correct guard in the constructor.
+
+##### Password brokers
+
+Configure the controllers to work with the admin information. Use password brokers to identify the type of user these controllers have access. The `config/auth.php` that was configured before, we put the `admin` provider in the `passwords`
+
+To define this in the Controller create a protected function, to tell Laravel which broker use for this type of this controller.
+
+```php
+protected function broker() 
+{
+    return Password::broker('admins');
+}
+```
+
+Reset controller: define the guard to use when log the user in, create function
+
+```php
+protected function guard() 
+{
+    return Auth::guard('admins');
+}
+```
+
+##### Password Reset Routes
+
+Create the routes for the `admin` prefix, to do it, run `php artisan route:list` and copy the four methods and put in the admin prefix
+
+```php
+// password routes
+    Route::post('/password/email','Auth\AdminForgotPasswordController@sendResetLinkEmail')->name('admin.password.email');
+    Route::get('/password/reset', 'Auth\AdminForgotPasswordController@showLinkRequestForm')->name('admin.password.request');
+    Route::post('/password/reset','Auth\AdminResetPasswordController@reset');
+    Route::get('/password/reset/{token}', 'Auth\AdminResetPasswordController@showResetForm')->name('admin.password.reset');
+```
+
+##### Password Reset Views
+
+
