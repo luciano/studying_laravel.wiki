@@ -355,12 +355,20 @@ Create the routes for the `admin` prefix, to do it, run `php artisan route:list`
 
 ```php
 // password routes
-    Route::post('/password/email','Auth\AdminForgotPasswordController@sendResetLinkEmail')->name('admin.password.email');
-    Route::get('/password/reset', 'Auth\AdminForgotPasswordController@showLinkRequestForm')->name('admin.password.request');
-    Route::post('/password/reset','Auth\AdminResetPasswordController@reset');
-    Route::get('/password/reset/{token}', 'Auth\AdminResetPasswordController@showResetForm')->name('admin.password.reset');
+Route::post('/password/email','Auth\AdminForgotPasswordController@sendResetLinkEmail')->name('admin.password.email');
+Route::get('/password/reset', 'Auth\AdminForgotPasswordController@showLinkRequestForm')->name('admin.password.request');
+Route::post('/password/reset','Auth\AdminResetPasswordController@reset');
+Route::get('/password/reset/{token}', 'Auth\AdminResetPasswordController@showResetForm')->name('admin.password.reset');
 ```
 
 ##### Password Reset Views
+
+Go to `views` and costumize the views inside `password` folder. Duplicate the files already there to be admin. Only change is the `route` to match the routhe with `admin` prefix.
+
+##### Putting all together
+
+
+
+
 
 
