@@ -320,19 +320,40 @@ In the code: (need to costumize the urls to the prefix `admin`)
 
 ##### Controllers Setup 
 
-Making the two controllers needed for the Admin. Duplicate the controllers already existed of the user. **Rename the classes to match the file name**
+Making the two controllers needed for the Admin. Duplicate the controllers already existed of the user in the `password` folder. **Rename the classes to match the file name**
 
-If generates any error with the duplicates, run `composer dump-autoload` to refresh everything.
+If it generates an error with the duplicates, run `composer dump-autoload` to refresh everything.
 
-Import `Password` and for the Reset import `Password`, `Auth` and `Illuminate\Http\Request`
+Make the follows imports:
 
-Correct the `redirectTo` to the right home page and use the correct guard in the constructor.
+In the `AdminForgotPasswordController` file:
+```php
+use Password;
+```
+
+In the `AdminResetPasswordController` file:
+```php
+use Illuminate\Http\Request;
+use Password;
+use Auth;
+```
+
+In the `AdminResetPasswordController` file, correct the `redirectTo` to the right home page.
+
+Use the correct guard in the constructor of the files:
+
+```php
+public function __construct()
+{
+   $this->middleware('guest:admin');
+}
+```
 
 ##### Password brokers
 
 Configure the controllers to work with the admin information. Use password brokers to identify the type of user these controllers have access. The `config/auth.php` that was configured before, we put the `admin` provider in the `passwords`
 
-To define this in the Controller create a protected function, to tell Laravel which broker use for this type of this controller.
+To define this in the Controller create a protected function, to tell Laravel which broker use for this type of this controller. Add in both controllers:
 
 ```php
 protected function broker() 
@@ -341,7 +362,7 @@ protected function broker()
 }
 ```
 
-Reset controller: define the guard to use when log the user in, create function
+In the `AdminResetPasswordController` file define the guard to use when logging the user in, create the function:
 
 ```php
 protected function guard() 
@@ -352,7 +373,7 @@ protected function guard()
 
 ##### Password Reset Routes
 
-Create the routes for the `admin` prefix, to do it, run `php artisan route:list` and copy the four methods and put in the admin prefix
+Create the routes for the `admin` prefix, to do it, run `php artisan route:list` and copy the four methods and put in the admin prefix, in the `web.php`  file:
 
 ```php
 // password routes
@@ -364,13 +385,20 @@ Route::get('/password/reset/{token}', 'Auth\AdminResetPasswordController@showRes
 
 ##### Password Reset Views
 
-Go to `views` and costumize the views inside `password` folder. Duplicate the files already there to be admin. Only change is the `route` to match the routhe with `admin` prefix. Fix the link when click in `Forgot Password`
+Go to `views` and customize the views inside `password` folder. Duplicate the files already there to be an admin. The only change is the `route` to match the route with `admin` prefix. Fix the link when clicking on `Forgot Password` in the `admin-login.blade.php`
 
 ##### Putting all together
 
-1. Step 1: `showLinkRequestForm` override this method inheritance from PasswordResetEmails. Go to `laravel > framework > src > Illuminate > Foundation > Auth > SendsPasswordResetEmail.php`. Copy the method and change the view that it render.
+1. Step 1: `showResetForm` override this method inheritance from `PasswordResetEmails`. Go to `laravel > framework > src > Illuminate > Foundation > Auth > SendsPasswordResetEmail.php`. Copy the method and change the view that it renders. In the file `AdminForgotPasswordController`:
 
-2. Step 2: `sendResetLinkEmail` do the same thing at (1). Modify inside the model to costumize the function `sebdOasswirdResetNotification` it's responsable of send the email, and it's in the `Model`. Create another notification specify for admins. To override the original that is for users.
+```php
+public function showLinkRequestForm()
+{
+   return view('auth.passwords.admin-email');
+}
+```
+
+2. Step 2: `sendResetLinkEmail` will send the email, but to do that need to use the notification to send the right **broker**, because of this is must set the `broker()`. Then modify inside the model to customize the function `sendPasswordResetNotification` it's responsible for sending the email, and it's in the `Model`. Create another notification specify for admins. To override the original that is for users.
 
 ```php
 public function sendPasswordResetNotification($token)
@@ -389,11 +417,34 @@ There will be a new folder `Notification` and inside it the is the real message 
    - Create token
    - Create URL
 
-Import the notification to use it.
+To access the token create a variable for it and put the following constructor to accept the token as a parameter
 
-3. Step 3: override the method from laravel. Adjust the view to go to the right view;
+```php
+public $token;
 
-4. Step 4: receves the request and process it. Only need to have the `guard()`, `broker()` and `redirectTo`. **Configure the email server** in the .env file. **mailtrap.io** DOESN'T WORK IN PRODUCTION. Need a real email service.
+public function __construct($token)
+{
+   $this->token = $token;
+}
+```
+
+Import the notification to use it in the `Admin` model file.
+
+
+In the `AdminResetPasswordControllers` the following steps:
+
+3. Step 3: Override the method `showResetForm` as step 1. Adjust the view to go to the right view;
+
+```php
+public function showResetForm(Request $request, $token = null)
+{
+   return view('auth.passwords.admin-reset')->with(
+       ['token' => $token, 'email' => $request->email]
+   );
+}
+```
+
+4. Step 4: receives the request and process it. Only need to have the `guard()`, `broker()` and `redirectTo`. **Configure the email server** in the .env file. **mailtrap.io** DOESN'T WORK IN PRODUCTION. Need a real email service.
 
 
    [Multiple Authentication in Laravel]: <https://www.youtube.com/watch?v=iKRLrJXNN4M&list=PLwAKR305CRO9S6KVHMJYqZpjPzGPWuQ7Q>
