@@ -201,6 +201,9 @@ Creating an admin user with `Tinker`:
 >>> 
 ```
 
+#### Custumize logout function
+
+See [commit](https://github.com/luciano/studying_laravel/commit/ec3551f88327bfa95f935fda5ded806afd5bbf82)
 
 #### Middleware
 
