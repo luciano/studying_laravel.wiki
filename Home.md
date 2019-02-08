@@ -52,6 +52,22 @@ Edit the file `/etc/hosts` to insert the domain created to load the developing s
 
 [Tutorial Apache Virtual Hosts] to configure apache and note: .dev doesn’t work on Chrome
 
+
+**Configure Laravel project - first configuration of an already existing project**
+
+```
+Run composer install or php composer.phar install
+
+Run php artisan key:generate
+
+Run php artisan migrate
+
+Run php artisan db:seed to run seeders, if any.
+
+Run php artisan serve
+```
+
+
 ***
 
 ### Reference
