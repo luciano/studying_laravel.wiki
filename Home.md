@@ -2,6 +2,7 @@
 
 - Download [Composer]
 - Install Composer: `composer create-project laravel/lavavel myapp`
+- `composer install`
 - To make composer global on Linux: `mv composer.phar /usr/local/bin/composer`
 - Add V-host and host files
 
